@@ -1,0 +1,37 @@
+import { useState } from "react";
+
+export default function LoginForm() {
+  const [email, setEmail] = useState("");
+  const [pass, setPass] = useState("");
+
+  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const isValid = validEmail && pass;
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (isValid) alert("Form submitted ✅");
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input
+        type="email"
+        placeholder="Email"
+        onChange={(e) => setEmail(e.target.value)}
+      />
+      {!validEmail && email && <p style={{ color: "red" }}>Invalid email</p>}
+      <br />
+
+      <input
+        type="password"
+        placeholder="Password"
+        onChange={(e) => setPass(e.target.value)}
+      />
+      <br />
+
+      <button type="submit" disabled={!isValid}>
+        Submit
+      </button>
+    </form>
+  );
+}
